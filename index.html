@@ -19,6 +19,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bgc);font:15px -
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .g{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--bd);border-radius:18px;color:var(--tx)}
 .b{background:none;border:0;color:inherit;font:inherit;padding:8px 10px;border-radius:12px;min-width:38px;height:38px;cursor:pointer}
+.b:disabled{opacity:.5}
 .b.on{background:var(--ac);color:#fff}
 #top{position:fixed;left:8px;right:8px;top:calc(var(--sat) + 8px);display:flex;justify-content:space-between;gap:6px;z-index:5}
 #top .g{display:flex;align-items:center;padding:3px}
@@ -36,54 +37,50 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bgc);font:15px -
 .sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--bd);cursor:pointer}
 .sw.on{outline:2px solid var(--ac);outline-offset:2px}
 .sw.auto{background:linear-gradient(135deg,#fff 50%,#222 50%)}
-#dr{position:fixed;top:calc(var(--sat) + 8px);bottom:calc(var(--sab) + 8px);left:8px;width:min(320px,86vw);z-index:8;padding:12px;display:flex;flex-direction:column;gap:8px;transform:translateX(-110%);transition:transform .25s}
+#dr{position:fixed;top:calc(var(--sat) + 8px);bottom:calc(var(--sab) + 8px);left:8px;width:min(340px,88vw);z-index:8;padding:12px;display:flex;flex-direction:column;gap:8px;transform:translateX(-110%);transition:transform .25s}
 #dr.open{transform:none}
 #dr input{width:100%;padding:9px 10px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
-#bl{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px}
+#secB,#secL{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#bl,#lzlist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px}
 .bi{display:flex;align-items:center;padding:8px 10px;border-radius:12px;cursor:pointer;gap:6px}
 .bi.on{background:rgba(124,140,255,.25)}.bi span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bi small{color:var(--mut)}
-dialog{border:1px solid var(--bd);border-radius:20px;background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:var(--tx);width:min(380px,92vw);padding:18px}
+#lzlist>small{color:var(--mut);padding:8px 10px}
+dialog{border:1px solid var(--bd);border-radius:20px;background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:var(--tx);width:min(400px,92vw);padding:18px}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog input{width:100%;padding:10px;margin:6px 0 12px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
 dialog input[type=checkbox]{width:auto;margin:0}
 dialog textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:inherit;font:inherit;font-size:16px;resize:vertical;-webkit-user-select:text;user-select:text}
 #toast{position:fixed;left:50%;top:calc(var(--sat) + 70px);transform:translateX(-50%);z-index:20;padding:10px 16px;font-size:14px;display:none;max-width:90%;text-align:center}
 
-/* ---------- Lernzettel ---------- */
+/* ---------- Lernzettel-Leser ---------- */
 #lz{position:fixed;inset:0;z-index:15;background:var(--bgc);display:flex;flex-direction:column;color:var(--tx);padding:calc(var(--sat) + 8px) 8px calc(var(--sab) + 8px);user-select:text;-webkit-user-select:text}
 #lz *{-webkit-user-select:text;user-select:text}
 #lzh{display:flex;align-items:center;gap:6px;padding:4px;margin-bottom:8px}
-#lzh #lzt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:4px}
-#lzl{flex:1;overflow:auto;min-height:0}
-#lzgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:4px}
-#lzgrid .card{padding:14px;cursor:pointer;min-height:130px;display:flex;flex-direction:column;gap:6px}
-#lzgrid h3{margin:0;font-size:16px}
-#lzgrid p{margin:0;color:var(--mut);font-size:13px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-#lzgrid small{color:var(--mut);margin-top:auto}
-#lzgrid .empty{color:var(--mut);padding:12px}
+#lzt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:4px}
 #lzv{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
-#lzbar{padding:2px}
 #lzbody{flex:1;overflow:auto;min-height:0}
 #lzr{max-width:760px;margin:0 auto;padding:18px 20px;line-height:1.55}
 #lzr h1{font-size:26px;margin:0 0 10px}
-#lzr h2{font-size:18px;margin:20px 0 6px;color:var(--ac)}
+#lzr h2{font-size:18px;margin:22px 0 6px;color:var(--ac)}
 #lzr ul{margin:0;padding-left:20px}
-#lzr li{margin:3px 0}
+#lzr li{margin:4px 0}
 #lzr p{margin:6px 0}
 .formula{font-family:ui-monospace,Menlo,monospace;background:rgba(124,140,255,.16);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:16px}
 .tip{border-left:4px solid #ffd54a;padding:6px 12px;margin:8px 0;background:rgba(255,213,74,.12);border-radius:8px}
+.example{border-left:4px solid #34c759;padding:6px 12px;margin:8px 0;background:rgba(52,199,89,.12);border-radius:8px}
 #lzed{display:block;width:100%;min-height:60vh;max-width:760px;margin:0 auto;background:transparent;color:inherit;border:1px solid var(--bd);border-radius:14px;padding:12px;font:14px ui-monospace,Menlo,monospace;resize:vertical;line-height:1.5}
 
 @media print{
  html,body{background:#fff!important;color:#000!important;height:auto;overflow:visible}
- #cv,#top,#sub,#toast,#bot,#dr,#dialog,dialog,#lzh,#lzl,#lzbar,#lzed{display:none!important}
+ #cv,#top,#sub,#toast,#bot,#dr,dialog,#lzh,#lzbar,#lzed{display:none!important}
  #lz{position:static;display:block!important;padding:0;background:#fff;color:#000}
  #lzv,#lzbody{display:block!important;overflow:visible}
  #lzr{background:#fff;color:#000;border:0;box-shadow:none;padding:0;max-width:none}
  #lzr h2{color:#333}
  .formula{background:#eee!important;color:#000}
  .tip{background:#fff3c4!important;color:#000}
+ .example{background:#e6f7ea!important;color:#000}
 }
 </style>
 </head>
@@ -92,7 +89,6 @@ dialog textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:12px;bor
 <div id="top">
  <div class="g"><button class="b" id="brd">Your Boards ▾</button></div>
  <div class="g">
-  <button class="b" id="lzo" title="Lernzettel">📝</button>
   <button class="b" id="pl" title="Play/Pause">▶</button>
   <button class="b" id="snd" title="Ton">🔊</button>
   <button class="b" id="spd" title="Tempo">1x</button>
@@ -102,12 +98,23 @@ dialog textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:12px;bor
 </div>
 <div id="sub" class="g"></div>
 <div id="toast" class="g"></div>
+
 <aside id="dr" class="g">
- <b>Your Boards</b>
- <input id="sq" placeholder="Boards suchen…">
- <div class="row"><button class="b on" id="nb">＋ Neues Board</button><button class="b g" id="png">PNG</button><button class="b g" id="pdf">Download as PDF</button></div>
- <div id="bl"></div>
+ <div class="row">
+  <button class="b on" id="tabB">Boards</button>
+  <button class="b" id="tabL">📝 Lernzettel</button>
+ </div>
+ <div id="secB">
+  <input id="sq" placeholder="Boards suchen…">
+  <div class="row"><button class="b on" id="nb">＋ Neues Board</button><button class="b g" id="png">PNG</button><button class="b g" id="pdf">Download as PDF</button></div>
+  <div id="bl"></div>
+ </div>
+ <div id="secL" hidden>
+  <div class="row"><button class="b on" id="lzai">✨ KI-Zettel</button><button class="b g" id="lznew">＋ Leer</button></div>
+  <div id="lzlist"></div>
+ </div>
 </aside>
+
 <div id="bot">
  <div id="chips"></div>
  <div id="pop" class="g">
@@ -129,16 +136,13 @@ dialog textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:12px;bor
 </div>
 <input type="file" id="file" accept="image/*" hidden>
 
-<!-- Lernzettel-Bereich -->
+<!-- Lernzettel-Leser (Vollbild) -->
 <section id="lz" hidden>
  <div id="lzh" class="g">
   <button class="b" id="lzback" title="Schließen">✕</button>
   <b id="lzt">Lernzettel</b>
-  <button class="b" id="lznew" title="Neuer leerer Zettel">＋</button>
-  <button class="b on" id="lzai" title="Mit KI erstellen">✨ KI</button>
  </div>
- <div id="lzl"><div id="lzgrid"></div></div>
- <div id="lzv" hidden>
+ <div id="lzv">
   <div id="lzbar" class="row">
    <button class="b g" id="lze">✎ Bearbeiten</button>
    <button class="b g" id="lzp">🖨 Drucken / PDF</button>
@@ -158,13 +162,13 @@ dialog textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:12px;bor
  <input id="key" type="password" placeholder="AIza… (bleibt nur in deinem Browser)" autocomplete="off">
  <div class="row"><button class="b g" id="thm">☾/☀ Dunkel/Hell</button><button class="b on" id="ok">Fertig</button></div>
  <div class="row" style="margin-top:12px"><button class="b g" id="pt">🆓 Gratis-KI verbinden (Puter)</button></div>
- <p style="color:var(--mut);font-size:12px;margin:10px 0 0">Ohne Key nutzt Knowie die Gratis-KI über Puter (kostenloses Puter-Konto, Login-Fenster beim ersten Mal). Bekannte Themen löst der Offline-Solver sofort.</p>
+ <p style="color:var(--mut);font-size:12px;margin:10px 0 0">Ohne Key nutzt Knowie die Gratis-KI über Puter (kostenloses Puter-Konto, Login-Fenster beim ersten Mal). Bekannte Themen löst der Offline-Solver sofort. Lernzettel brauchen immer eine KI.</p>
 </dialog>
 
 <dialog id="lzdlg">
  <b>KI-Lernzettel</b><br><br>
  <label>Thema oder Aufgabe</label>
- <textarea id="lzin" rows="3" placeholder="z. B. Satz des Pythagoras mit Beispielen"></textarea>
+ <textarea id="lzin" rows="3" placeholder="z. B. Satz des Pythagoras, Bruchrechnung, Zellatmung"></textarea>
  <label class="row"><input type="checkbox" id="lzuse"> Tafel-Inhalt als Bild mitschicken</label>
  <div class="row" style="margin-top:12px"><button class="b g" id="lzcancel">Abbrechen</button><button class="b on" id="lzgo">✨ Erstellen</button></div>
 </dialog>
@@ -177,6 +181,7 @@ const ld=(k,d)=>{try{const v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(
 const toast=(m,ms=2800)=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',ms)};
 const dk=()=>DOC.classList.contains('dark'),bg=()=>dk()?'#14171c':'#f6f3ea',col=c=>c==='auto'?(dk()?'#f4f1e8':'#1c1c1e'):c;
 const FONT='"Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive';
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e};
 const cv=$('#cv'),ctx=cv.getContext('2d');let dirty=1,dpr=1;
 function rs(){dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;dirty=1}
 addEventListener('resize',rs);
@@ -207,14 +212,14 @@ function snap(mime='image/jpeg',q=.8,maxd=1600){if(!S.items.length)return null;c
 let st_;const save=()=>{clearTimeout(st_);st_=setTimeout(doSave,400)};
 function doSave(){try{const b=S.cur;if(!b)return;b.items=S.items.map(i=>i.k==='img'?{k:'img',src:i.src,x:i.x,y:i.y,w:i.w,h:i.h}:i);b.ts=Date.now();LS.setItem('knowie.boards',JSON.stringify(S.boards));renderList()}catch(e){toast('Speicher voll – Board nicht gespeichert')}}
 const hyd=i=>{if(i.k==='img'){i.el=new Image();i.el.onload=()=>dirty=1;i.el.src=i.src}return i};
-function openBoard(b){if(S.cur){clearTimeout(st_);doSave()}   // vorher offene Änderungen sichern
+function openBoard(b){if(S.cur){clearTimeout(st_);doSave()}   // offene Änderungen sichern
  S.cur=b;S.items=(b.items||[]).map(hyd);S.stopAll();$('#brd').textContent=b.title+' ▾';LS.setItem('knowie.cur',b.id);dirty=1;renderList()}
 function newBoard(){const b={id:Date.now(),title:'Board '+(S.boards.length+1),items:[],ts:Date.now()};S.boards.unshift(b);openBoard(b);doSave();$('#dr').classList.remove('open')}
 function renderList(){const q=$('#sq').value.toLowerCase(),l=$('#bl');l.innerHTML='';S.boards.filter(b=>b.title.toLowerCase().includes(q)).forEach(b=>{const d=document.createElement('div');d.className='bi'+(b===S.cur?' on':'');d.innerHTML='<span></span><small>'+new Date(b.ts).toLocaleDateString('de-DE')+'</small><button class="b" style="min-width:30px;padding:4px">✕</button>';d.firstChild.textContent=b.title;
  d.onclick=e=>{if(e.target.tagName==='BUTTON'){if(confirm('Board löschen?')){S.boards=S.boards.filter(x=>x!==b);if(!S.boards.length)return newBoard();if(b===S.cur)openBoard(S.boards[0]);doSave()}}else{openBoard(b);$('#dr').classList.remove('open')}};l.appendChild(d)})}
 $('#sq').oninput=renderList;$('#nb').onclick=newBoard;
-$('#brd').onclick=()=>$('#dr').classList.toggle('open');
-const fname=()=>(S.cur.title||'knowie').replace(/[^\w\-äöüÄÖÜß ]/g,'_');
+$('#brd').onclick=()=>{showTab('B');$('#dr').classList.toggle('open')};
+const fname=()=>((S.cur&&S.cur.title)||'knowie').replace(/[^\w\-äöüÄÖÜß ]/g,'_');
 $('#png').onclick=()=>{const d=snap('image/png',1,2400);if(!d)return toast('Tafel ist leer');const a=document.createElement('a');a.href=d;a.download=fname()+'.png';a.click()};
 $('#pdf').onclick=async()=>{const d=snap('image/png',1,2400);if(!d)return toast('Tafel ist leer');
  try{if(!window.jspdf)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
@@ -306,9 +311,9 @@ function localSolve(q,strict){const s=q.toLowerCase().replace(/\s/g,'').replace(
  const m=s.match(/(-?\d*\.?\d*)x([+-]\d+\.?\d*)?=(-?\d+\.?\d*)/);if(m){const a=co([0,m[1]]);if(a)return linear(a,parseFloat(m[2]||0),parseFloat(m[3]))}
  return strict?null:generic(q)}
 
-/* ---------- KI-Anbindung (gemeinsam für Tafel und Lernzettel) ---------- */
+/* ---------- KI-Anbindung (Tafel und Lernzettel) ---------- */
 const SYS='Du bist Knowie, ein freundlicher Lern-Whiteboard-Tutor. Antworte NUR mit JSON: {"title":string,"steps":[{"speech":string,"draw":[actions]}]}. 4 bis 8 Schritte, jede "speech" sind 1-3 deutsche Sätze zum Vorlesen (ohne Sonderzeichen oder Formelsymbole, Formeln ausgesprochen). Zeichenaktionen für die Tafel: Koordinaten x 0-1000, y beginnt bei 0 und geht nach unten (insgesamt max. 1400); Schritte nacheinander ohne Überlappung anordnen. Typen: {"type":"text","x","y","text","color","size"(24-44)}, {"type":"rect","x","y","w","h","color"}, {"type":"line","x1","y1","x2","y2","color"}, {"type":"circle","x","y","r","color"}, {"type":"curve","pts":[[x,y],...],"color"}. Farben: "auto","#ffd54a","#5ac8fa","#34c759","#ff6b6b". Schreibe Formeln als Unicode (², ₂, →, −), niemals LaTeX. Ist ein Bild/eine Tafel beigefügt, analysiere sie und löse bzw. erkläre die Aufgabe Schritt für Schritt. Jeder Schritt hat mindestens eine Zeichenaktion.';
-const SYS_LZ='Du erstellst einen übersichtlichen Lernzettel auf Deutsch. Antworte NUR mit JSON: {"title":string,"sections":[{"heading":string,"blocks":[{"type":"text"|"list"|"formula"|"tip","content":string|[string]}]}]}. 3 bis 6 Abschnitte, kurz und prägnant. Typen: "text" = kurzer Absatz (content ist ein String); "list" = Stichpunkte (content ist ein Array von Strings, je höchstens 15 Wörter); "formula" = eine Formel (content ist ein String), in Unicode (², ₂, √, ·, −), niemals LaTeX; "tip" = Merksatz oder Warnung (content ist ein String). Ist ein Bild beigefügt, übernimm den Inhalt daraus.';
+const SYS_LZ='Du bist ein erfahrener Lehrer und schreibst einen echten Lernzettel auf Deutsch, mit dem man für Klausuren und Tests lernen kann. Antworte NUR mit JSON in diesem Format: {"title":string,"sections":[{"heading":string,"blocks":[{"type":"text"|"list"|"formula"|"example"|"tip","content":string|[string]}]}]}. Inhalt: konkrete Fachinhalte mit echten Definitionen, Regeln, Zahlen und Fakten. Keine Füllsätze, keine Aufforderungen an den Nutzer, keine Platzhalter. 4 bis 6 Abschnitte, zum Beispiel: Grundbegriffe, wichtige Regeln oder Formeln, Vorgehen Schritt für Schritt, Beispiel, typische Fehler, Merksätze. Typen: "text" = ein kurzer erklärender Absatz (String); "list" = Stichpunkte mit konkretem Inhalt (Array von Strings, je höchstens 25 Wörter); "formula" = eine Formel oder Regel (String) in Unicode (², ₂, √, ·, −, →), niemals LaTeX; "example" = ein vollständig durchgerechnetes Beispiel (String) mit Rechenweg und Ergebnis; "tip" = Merksatz oder typischer Fehler (String). Ist ein Bild beigefügt, übernimm den Inhalt daraus.';
 let pp;const loadPuter=()=>window.puter?Promise.resolve():(pp=pp||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://js.puter.com/v2/';s.onload=ok;s.onerror=()=>{pp=null;no(new Error('Puter nicht erreichbar'))};document.head.appendChild(s)}));
 const parseAI=t=>{const m=String(t).match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:String(t))};
 async function puterAsk(sys,q,img){if(!window.puter)await loadPuter();
@@ -365,13 +370,14 @@ $('#snd').onclick=()=>{S.sound=!S.sound;if(!S.sound)try{speechSynthesis.cancel()
 $('#spd').onclick=()=>{const a=[1,1.25,1.5,.75];S.speed=a[(a.indexOf(S.speed)+1)%4];ui();setS()};
 $('#fol').onclick=()=>{S.follow=!S.follow;ui();setS()};
 
-/* ---------- Lernzettel: Daten & Darstellung ---------- */
+/* ---------- Lernzettel: Daten ---------- */
 let sheets=ld('knowie.sheets',[]),curSheet=null,lzEdit=false;
 const lsave=()=>{try{LS.setItem('knowie.sheets',JSON.stringify(sheets))}catch(e){toast('Speicher voll – Zettel nicht gespeichert')}};
-const el=(tag,text,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e};
 const mdTitle=md=>{const m=String(md).match(/^#\s+(.+)$/m);return m?m[1].trim():'Lernzettel'};
-const mdPreview=md=>String(md).replace(/^#.*$/gm,'').replace(/^[-=!]\s/gm,'').replace(/\s+/g,' ').trim().slice(0,160);
-/* Minimales Markdown: # Titel, ## Abschnitt, - Liste, = Formel, ! Merksatz, sonst Absatz. Alles als Text, kein innerHTML. */
+const mdPreview=md=>String(md).replace(/^#.*$/gm,'').replace(/^[-=!>]\s/gm,'').replace(/\s+/g,' ').trim().slice(0,140);
+const newSheet=md=>{const s={id:Date.now(),md,ts:Date.now()};sheets.unshift(s);lsave();return s};
+
+/* Minimales Markdown: # Titel, ## Abschnitt, - Liste, = Formel, > Beispiel, ! Merksatz, sonst Absatz. Nur textContent, kein innerHTML. */
 function renderMd(md){const root=document.createElement('div');let target=root,ul=null;
  for(const raw of String(md).split('\n')){const line=raw.trim();
   if(!line){ul=null;continue}
@@ -380,52 +386,55 @@ function renderMd(md){const root=document.createElement('div');let target=root,u
   if(line.startsWith('- ')){if(!ul){ul=document.createElement('ul');target.appendChild(ul)}ul.appendChild(el('li',line.slice(2)));continue}
   ul=null;
   if(line.startsWith('= '))target.appendChild(el('div',line.slice(2),'formula'));
+  else if(line.startsWith('> '))target.appendChild(el('div',line.slice(2),'example'));
   else if(line.startsWith('! '))target.appendChild(el('div',line.slice(2),'tip'));
   else target.appendChild(el('p',line))}
  return root}
-function renderLzList(){const g=$('#lzgrid');g.innerHTML='';
- if(!sheets.length){g.appendChild(el('p','Noch keine Zettel. Tippe auf ✨ KI oder ＋ für einen leeren Zettel.','empty'));return}
- sheets.forEach(s=>{const c=document.createElement('div');c.className='g card';c.onclick=()=>openSheet(s.id);
-  c.appendChild(el('h3',mdTitle(s.md)));c.appendChild(el('p',mdPreview(s.md)));c.appendChild(el('small',new Date(s.ts).toLocaleDateString('de-DE')));g.appendChild(c)})}
-function lzList(){commitEdit();curSheet=null;lzEdit=false;$('#lzl').hidden=false;$('#lzv').hidden=true;$('#lzt').textContent='Lernzettel';$('#lzback').textContent='✕';renderLzList()}
-function openSheet(id){const s=sheets.find(x=>x.id===id);if(!s)return;curSheet=s;lzEdit=false;$('#lzl').hidden=true;$('#lzv').hidden=false;$('#lzback').textContent='←';lzShow()}
+
+/* ---------- Lernzettel: Menü (Reiter im Seitenbereich) ---------- */
+function showTab(t){const L=t==='L';$('#tabB').classList.toggle('on',!L);$('#tabL').classList.toggle('on',L);$('#secB').hidden=L;$('#secL').hidden=!L;if(L)renderLzList()}
+function renderLzList(){const l=$('#lzlist');l.innerHTML='';
+ if(!sheets.length){l.appendChild(el('small','Noch keine Lernzettel. Tippe auf ✨ KI-Zettel.'));return}
+ sheets.forEach(s=>{const d=document.createElement('div');d.className='bi';d.appendChild(el('span',mdTitle(s.md)));d.appendChild(el('small',new Date(s.ts).toLocaleDateString('de-DE')));d.onclick=()=>openSheet(s.id);l.appendChild(d)})}
+$('#tabB').onclick=()=>showTab('B');$('#tabL').onclick=()=>showTab('L');
+
+/* ---------- Lernzettel: Leser ---------- */
+function commitEdit(){if(curSheet&&lzEdit){const md=$('#lzed').value.trim();curSheet.md=md||'# Ohne Titel';curSheet.ts=Date.now();lsave();lzEdit=false}}
 function lzShow(){if(!curSheet)return;
  $('#lzt').textContent=mdTitle(curSheet.md);
  $('#lzed').hidden=!lzEdit;$('#lzr').hidden=lzEdit;
  $('#lze').textContent=lzEdit?'👁 Ansicht':'✎ Bearbeiten';
  if(lzEdit){$('#lzed').value=curSheet.md;setTimeout(()=>$('#lzed').focus(),0)}
  else $('#lzr').replaceChildren(renderMd(curSheet.md))}
-function commitEdit(){if(curSheet&&lzEdit){const md=$('#lzed').value.trim();curSheet.md=md||'# Ohne Titel';curSheet.ts=Date.now();lsave();lzEdit=false}}
-function newSheet(md){const s={id:Date.now(),md,ts:Date.now()};sheets.unshift(s);lsave();return s}
-function templateMd(topic){return `# ${topic}\n\n## Kernbegriffe\n- Begriff 1 erklären\n- Begriff 2 erklären\n\n## Formeln\n= Formel eintragen\n\n## Beispiele\n- Beispiel hinzufügen\n\n## Merke\n! Hinweis: Für KI-Inhalte einen Gemini-Key eintragen oder die Gratis-KI verbinden.`}
+function openSheet(id){const s=sheets.find(x=>x.id===id);if(!s)return;commitEdit();curSheet=s;lzEdit=false;$('#lz').hidden=false;$('#dr').classList.remove('open');lzShow()}
+function closeReader(){commitEdit();curSheet=null;$('#lz').hidden=true;renderLzList()}
+$('#lzback').onclick=closeReader;
+$('#lze').onclick=()=>{if(!curSheet)return;if(lzEdit)commitEdit();else lzEdit=true;lzShow()};
+$('#lzp').onclick=()=>{if(!curSheet)return;commitEdit();lzShow();setTimeout(()=>window.print(),80)};
+$('#lzc').onclick=async()=>{if(!curSheet)return;commitEdit();lzShow();try{await navigator.clipboard.writeText(curSheet.md);toast('Als Markdown kopiert')}catch(e){toast('Kopieren nicht möglich')}};
+$('#lzd').onclick=()=>{if(!curSheet)return;if(confirm('Zettel löschen?')){sheets=sheets.filter(s=>s!==curSheet);lzEdit=false;curSheet=null;lsave();$('#lz').hidden=true;renderLzList()}};
+
+/* ---------- Lernzettel: Erstellung ---------- */
 function sheetToMd(d){if(!d||!Array.isArray(d.sections)||!d.sections.length)throw new Error('Antwort unvollständig');
  const one=s=>String(s??'').replace(/\s*\n\s*/g,' ').trim();
  let md='# '+(one(d.title)||'Lernzettel')+'\n';
  for(const sec of d.sections){md+='\n## '+(one(sec.heading)||'Abschnitt')+'\n';
   for(const b of (Array.isArray(sec.blocks)?sec.blocks:[])){const items=(Array.isArray(b.content)?b.content:[b.content]).map(one).filter(Boolean);
-   const pre=b.type==='list'?'- ':b.type==='formula'?'= ':b.type==='tip'?'! ':'';
+   const pre=b.type==='list'?'- ':b.type==='formula'?'= ':b.type==='example'?'> ':b.type==='tip'?'! ':'';
    items.forEach(x=>md+=pre+x+'\n')}}
+ if(!/\n- |\n= |\n> |\n! |\n[^#\n]/.test(md))throw new Error('Kein Inhalt erhalten');
  return md}
 const aiLZ=(topic,img)=>{const q='Erstelle einen Lernzettel zu: '+topic+(img?'\n(Das beigefügte Bild zeigt die Tafel bzw. Aufgabe; übernimm den Inhalt daraus.)':'');
  return S.key?gemini(SYS_LZ,q,img):puterAsk(SYS_LZ,q,img)};
 
-/* Lernzettel-Steuerung */
-$('#lzo').onclick=()=>{$('#lz').hidden=false;lzList()};
-$('#lzback').onclick=()=>{if(curSheet){commitEdit();lzList()}else $('#lz').hidden=true};
-$('#lznew').onclick=()=>{commitEdit();const s=newSheet('# Neuer Zettel\n\n## Abschnitt\n- Stichpunkt\n');openSheet(s.id);lzEdit=true;lzShow()};
 $('#lzai').onclick=()=>{$('#lzuse').checked=S.items.length>0;$('#lzdlg').showModal()};
 $('#lzcancel').onclick=()=>$('#lzdlg').close();
 $('#lzgo').onclick=async()=>{const topic=$('#lzin').value.trim();if(!topic)return toast('Bitte ein Thema eingeben');
- const useBoard=$('#lzuse').checked,img=useBoard?snap():null;
- $('#lzdlg').close();$('#lzin').value='';toast('Zettel wird erstellt…',60000);
- let md;
- try{md=sheetToMd(await aiLZ(topic,img));$('#toast').style.display='none'}
- catch(e){toast('KI-Zettel nicht möglich ('+String((e&&e.message)||e).slice(0,70)+') – Vorlage erstellt',4500);md=templateMd(topic)}
- commitEdit();const s=newSheet(md);$('#lz').hidden=false;openSheet(s.id)};
-$('#lze').onclick=()=>{if(!curSheet)return;if(lzEdit)commitEdit();else lzEdit=true;lzShow()};
-$('#lzp').onclick=()=>{if(!curSheet)return;commitEdit();lzShow();setTimeout(()=>window.print(),80)};
-$('#lzc').onclick=async()=>{if(!curSheet)return;commitEdit();lzShow();try{await navigator.clipboard.writeText(curSheet.md);toast('Als Markdown kopiert')}catch(e){toast('Kopieren nicht möglich')}};
-$('#lzd').onclick=()=>{if(!curSheet)return;if(confirm('Zettel löschen?')){sheets=sheets.filter(s=>s!==curSheet);lzEdit=false;lsave();lzList()}};
+ const img=$('#lzuse').checked?snap():null,btn=$('#lzgo');btn.disabled=true;toast('Lernzettel wird erstellt… (ca. 10–30 Sek.)',60000);
+ try{const md=sheetToMd(await aiLZ(topic,img));const s=newSheet(md);$('#toast').style.display='none';$('#lzdlg').close();$('#lzin').value='';openSheet(s.id)}
+ catch(e){toast('Kein Lernzettel: '+String((e&&e.message)||e).slice(0,80)+'. Trage in ⚙ einen Gemini-Key ein oder verbinde die Gratis-KI.',6000)}
+ finally{btn.disabled=false}};
+$('#lznew').onclick=()=>{const s=newSheet('# Neuer Zettel\n\n## Abschnitt\n- Stichpunkt\n');openSheet(s.id);lzEdit=true;lzShow()};
 
 /* ---------- Einstellungen / UI ---------- */
 function setS(){try{LS.setItem('knowie.set',JSON.stringify({dark:dk(),speed:S.speed,sound:S.sound,follow:S.follow,pencil:S.pencil}))}catch(e){}}
